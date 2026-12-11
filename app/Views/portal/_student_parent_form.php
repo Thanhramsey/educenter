@@ -1,0 +1,11 @@
+<form method="post" action="<?= site_url('admin/students/'.$student['id'].'/parent') ?>" data-modal-form>
+<?= csrf_field() ?><div class="alert alert-danger d-none" data-modal-error role="alert" tabindex="-1"></div>
+<div class="alert alert-info">Thêm phụ huynh cho <strong><?= esc($student['full_name']) ?></strong>. Lưu một lần để tạo hồ sơ, cấp tài khoản và liên kết với học sinh.</div>
+<label class="form-label">Phụ huynh đã có</label>
+<select class="form-select mb-3" name="guardian_id" data-searchable><option value="">Tạo phụ huynh mới</option><?php foreach($guardians as $g): ?><option value="<?= (int)$g['id'] ?>"><?= esc($g['full_name'].' · '.$g['phone'].($g['user_id']?' · Đã có tài khoản':'')) ?></option><?php endforeach ?></select>
+<p class="small text-secondary">Nếu chọn phụ huynh đã có, không cần nhập họ tên và điện thoại bên dưới. Có thể dùng chung tài khoản cho anh chị em.</p>
+<div class="row g-3 mb-3"><div class="col-md-6"><label class="form-label">Họ tên phụ huynh mới</label><input class="form-control" name="full_name" maxlength="150" autocomplete="name"></div><div class="col-md-6"><label class="form-label">Số điện thoại</label><input class="form-control" name="phone" type="tel" maxlength="20" autocomplete="tel"></div><div class="col-md-6"><label class="form-label">Quan hệ với học sinh *</label><select class="form-select" name="relationship" required><option value="Mẹ">Mẹ</option><option value="Bố">Bố</option><option value="Ông">Ông</option><option value="Bà">Bà</option><option value="Người giám hộ">Người giám hộ</option></select></div></div>
+<label class="form-check mb-3"><input class="form-check-input" type="checkbox" name="create_account" value="1" checked><span class="form-check-label">Cấp tài khoản cổng phụ huynh</span></label>
+<label class="form-label">Tên đăng nhập (tùy chọn)</label><input class="form-control" name="username" pattern="[a-zA-Z0-9.]{3,30}" maxlength="30" autocomplete="off"><p class="small text-secondary mt-2">Để trống sẽ dùng ph.sốđiệnthoại. Nếu đã có tài khoản thì giữ tài khoản hiện tại. Mật khẩu tạm được tạo tự động và hiện một lần sau khi lưu; phụ huynh đổi mật khẩu ở lần đăng nhập đầu.</p>
+<div class="modal-form-footer"><button class="btn btn-primary" type="submit">Lưu phụ huynh</button><button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Đóng</button></div>
+</form>

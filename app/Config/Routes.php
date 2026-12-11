@@ -1,0 +1,114 @@
+<?php
+
+use CodeIgniter\Router\RouteCollection;
+
+/** @var RouteCollection $routes */
+$routes->setAutoRoute(false);
+$routes->get('login', 'AuthController::login', ['as' => 'login']);
+$routes->post('login', 'AuthController::attempt', ['filter' => 'login-throttle']);
+$routes->get('center-logo', 'Admin\SettingsController::logo');
+$routes->group('', ['filter' => 'access'], static function (RouteCollection $routes): void {
+    $routes->get('/', 'Home::index');
+    $routes->get('account', 'AuthController::account');
+    $routes->get('notifications', 'NotificationsController::index');
+    $routes->get('account/profile-form', 'AuthController::profileForm');
+    $routes->get('account/password-form', 'AuthController::passwordForm');
+    $routes->post('account/profile', 'AuthController::profile');
+    $routes->post('account/password', 'AuthController::password', ['filter' => 'login-throttle']);
+    $routes->post('logout', 'AuthController::logout');
+});
+$routes->get('admin', 'Admin\DashboardController::index', ['filter' => 'access:dashboard.view']);
+$routes->get('admin/settings', 'Admin\SettingsController::index', ['filter' => 'access:settings.manage']);
+$routes->get('admin/payment-qr', 'Admin\SettingsController::paymentQr', ['filter' => 'access']);
+$routes->post('admin/settings', 'Admin\SettingsController::save', ['filter' => 'access:settings.manage']);
+$routes->get('admin/users', 'Admin\UsersController::index', ['filter' => 'access:users.manage']);
+$routes->get('admin/users/new', 'Admin\UsersController::form', ['filter' => 'access:users.manage']);
+$routes->get('admin/users/(:num)/edit', 'Admin\UsersController::form/$1', ['filter' => 'access:users.manage']);
+$routes->post('admin/users', 'Admin\UsersController::create', ['filter' => 'access:users.manage']);
+$routes->post('admin/users/(:num)', 'Admin\UsersController::update/$1', ['filter' => 'access:users.manage']);
+$routes->get('admin/trash', 'Admin\TrashController::index', ['filter' => 'access:trash.view,records.restore']);
+$routes->get('admin/audit', 'Admin\AuditController::index', ['filter' => 'access:audit.view']);
+$routes->get('admin/finance', 'Admin\FinanceController::index', ['filter' => 'access:finance.view']);
+$routes->get('admin/finance/export', 'Admin\FinanceController::export', ['filter' => 'access:finance.view']);
+$routes->get('admin/finance/students/(:num)/report', 'Admin\FinanceController::report/$1', ['filter' => 'access:finance.view']);
+$routes->get('admin/finance/students/(:num)/history', 'Admin\FinanceController::history/$1', ['filter' => 'access:finance.view']);
+$routes->get('admin/receivables', 'Admin\FinanceController::receivables', ['filter' => 'access:finance.view']);
+$routes->get('admin/receivables/new', 'Admin\FinanceController::newReceivable', ['filter' => 'access:finance.receivables.manage']);
+$routes->post('admin/receivables', 'Admin\FinanceController::saveReceivable', ['filter' => 'access:finance.receivables.manage']);
+$routes->get('admin/debts', 'Admin\FinanceController::debts', ['filter' => 'access:finance.view']);
+$routes->get('admin/payments', 'Admin\FinanceController::payments', ['filter' => 'access:finance.view']);
+$routes->get('admin/payments/new', 'Admin\FinanceController::newPayment', ['filter' => 'access:finance.payments.post']);
+$routes->post('admin/payments', 'Admin\FinanceController::receive', ['filter' => 'access:finance.payments.post']);
+$routes->get('admin/payments/(:num)/edit', 'Admin\FinanceController::editReceipt/$1', ['filter' => 'access:finance.payments.post']);
+$routes->post('admin/payments/(:num)/correct', 'Admin\FinanceController::correctReceipt/$1', ['filter' => 'access:finance.payments.post']);
+$routes->get('admin/payments/(:num)/cancel', 'Admin\FinanceController::cancelForm/$1', ['filter' => 'access:finance.payments.post']);
+$routes->post('admin/payments/(:num)/cancel', 'Admin\FinanceController::cancelReceipt/$1', ['filter' => 'access:finance.payments.post']);
+$routes->get('admin/packages', 'Admin\PackagesController::index', ['filter' => 'access:students.manage']);
+$routes->get('admin/packages/new', 'Admin\PackagesController::form', ['filter' => 'access:students.manage']);
+$routes->post('admin/packages', 'Admin\PackagesController::save', ['filter' => 'access:students.manage']);
+$routes->get('admin/packages/(:num)/edit', 'Admin\PackagesController::form/$1', ['filter' => 'access:students.manage']);
+$routes->post('admin/packages/(:num)', 'Admin\PackagesController::save/$1', ['filter' => 'access:students.manage']);
+$routes->post('admin/packages/(:num)/action', 'Admin\PackagesController::action/$1', ['filter' => 'access:students.manage']);
+$routes->get('admin/students/(:num)/packages/new', 'Admin\PackagesController::registration/$1', ['filter' => 'access:students.manage']);
+$routes->get('admin/students/(:num)/slots', 'Admin\TrainingController::slots/$1', ['filter' => 'access:students.manage']);
+$routes->post('admin/students/(:num)/slots', 'Admin\TrainingController::saveSlots/$1', ['filter' => 'access:students.manage']);
+$routes->post('admin/students/(:num)/packages', 'Admin\PackagesController::register/$1', ['filter' => 'access:students.manage']);
+$routes->get('admin/sessions', 'Admin\SessionsController::index', ['filter' => 'access:classes.view']);
+$routes->post('admin/sessions/open', 'Admin\SessionsController::open', ['filter' => 'access:classes.manage']);
+$routes->post('admin/sessions/attendance', 'Admin\SessionsController::saveSelected', ['filter' => 'access:classes.view']);
+$routes->get('admin/sessions/(:num)', 'Admin\SessionsController::show/$1', ['filter' => 'access:classes.view']);
+$routes->post('admin/sessions/(:num)', 'Admin\SessionsController::save/$1', ['filter' => 'access:classes.view']);
+$routes->get('admin/training-trash', 'Admin\TrashController::index', ['filter' => 'access:trash.view,records.restore']);
+$routes->get('admin/classes/quick', 'Admin\QuickScheduleController::form', ['filter' => 'access:classes.manage']);
+$routes->post('admin/classes/quick', 'Admin\QuickScheduleController::save', ['filter' => 'access:classes.manage']);
+$routes->get('admin/slot-options', 'Admin\QuickScheduleController::available', ['filter' => 'access:students.manage']);
+$routes->get('admin/students/import', 'Admin\StudentImportController::index', ['filter' => 'access:students.manage']);
+$routes->get('admin/students/import/template', 'Admin\StudentImportController::template', ['filter' => 'access:students.manage']);
+$routes->post('admin/students/import/preview', 'Admin\StudentImportController::preview', ['filter' => 'access:students.manage']);
+$routes->post('admin/students/import/confirm', 'Admin\StudentImportController::confirm', ['filter' => 'access:students.manage']);
+foreach (['students' => 'students', 'guardians' => 'guardians', 'classes' => 'classes'] as $resource => $permission) {
+    $viewPermission = $resource === 'guardians' ? 'guardians.manage' : $permission . '.view';
+    $routes->get('admin/' . $resource, 'Admin\TrainingController::index/' . $resource, ['filter' => 'access:' . $viewPermission]);
+    $routes->get('admin/' . $resource . '/new', 'Admin\TrainingController::form/' . $resource, ['filter' => 'access:' . $permission . '.manage']);
+    $routes->post('admin/' . $resource, 'Admin\TrainingController::save/' . $resource, ['filter' => 'access:' . $permission . '.manage']);
+    $routes->get('admin/' . $resource . '/(:num)/edit', 'Admin\TrainingController::form/' . $resource . '/$1', ['filter' => 'access:' . $permission . '.manage']);
+    $routes->get('admin/' . $resource . '/(:num)', 'Admin\TrainingController::show/' . $resource . '/$1', ['filter' => 'access:' . $viewPermission]);
+    $routes->post('admin/' . $resource . '/(:num)', 'Admin\TrainingController::save/' . $resource . '/$1', ['filter' => 'access:' . $permission . '.manage']);
+    $routes->post('admin/' . $resource . '/(:num)/action', 'Admin\TrainingController::action/' . $resource . '/$1', ['filter' => 'access:' . $permission . '.manage']);
+}
+
+$routes->get('admin/students/(:num)/manage', 'Admin\LearningOperationsController::manage/$1', ['filter'=>'access:students.manage']);
+$routes->get('admin/operations/(:segment)/(:num)', 'Admin\LearningOperationsController::form/$1/$2', ['filter'=>'access:students.manage']);
+$routes->post('admin/operations/(:segment)/(:num)', 'Admin\LearningOperationsController::save/$1/$2', ['filter'=>'access:students.manage']);
+$routes->get('admin/holidays', 'Admin\LearningOperationsController::holidays', ['filter'=>'access:classes.manage']);
+
+$routes->get('portal','PortalController::index',['filter'=>'access:portal.student.view']);
+$routes->post('portal/read/(:segment)/(:num)','PortalController::read/$1/$2',['filter'=>'access:portal.student.view']);
+$routes->post('portal/children/(:num)/leave','PortalController::leave/$1',['filter'=>'access:portal.student.view']);
+$routes->get('admin/feedback','Admin\FeedbackController::index',['filter'=>'access:feedback.manage']);
+$routes->get('admin/feedback/new','Admin\FeedbackController::form',['filter'=>'access:feedback.manage']);
+$routes->post('admin/feedback','Admin\FeedbackController::save',['filter'=>'access:feedback.manage']);
+$routes->get('admin/feedback/(:num)/edit','Admin\FeedbackController::form/$1',['filter'=>'access:feedback.manage']);
+$routes->post('admin/feedback/(:num)','Admin\FeedbackController::save/$1',['filter'=>'access:feedback.manage']);
+$routes->post('admin/feedback/(:num)/action','Admin\FeedbackController::action/$1',['filter'=>'access:feedback.manage']);
+$routes->get('admin/reminders','Admin\ReminderController::index',['filter'=>'access:reminders.manage']);
+$routes->get('admin/reminders/student/(:num)/new','Admin\ReminderController::form/$1',['filter'=>'access:reminders.manage']);
+$routes->post('admin/reminders/student/(:num)','Admin\ReminderController::save/$1',['filter'=>'access:reminders.manage']);
+$routes->get('admin/reminders/student/(:num)/(:num)/edit','Admin\ReminderController::form/$1/$2',['filter'=>'access:reminders.manage']);
+$routes->post('admin/reminders/student/(:num)/(:num)','Admin\ReminderController::save/$1/$2',['filter'=>'access:reminders.manage']);
+$routes->post('admin/reminders/(:num)/action','Admin\ReminderController::action/$1',['filter'=>'access:reminders.manage']);
+$routes->get('admin/guardians/(:num)/account','Admin\ParentAccountsController::form/$1',['filter'=>'access:users.manage']);
+$routes->get('admin/students/(:num)/parent','Admin\ParentAccountsController::studentForm/$1',['filter'=>'access:users.manage']);
+$routes->post('admin/students/(:num)/parent','Admin\ParentAccountsController::studentSave/$1',['filter'=>'access:users.manage']);
+$routes->post('admin/guardians/(:num)/account','Admin\ParentAccountsController::save/$1',['filter'=>'access:users.manage']);
+$routes->get('admin/leave-requests','Admin\LeaveRequestsController::index',['filter'=>'access:feedback.manage']);
+$routes->get('admin/leave-requests/(:num)/response','Admin\LeaveRequestsController::form/$1',['filter'=>'access:feedback.manage']);
+$routes->post('admin/leave-requests/(:num)/response','Admin\LeaveRequestsController::respond/$1',['filter'=>'access:feedback.manage']);
+$routes->get('admin/backups','Admin\BackupsController::index',['filter'=>'access:backups.manage']);
+$routes->get('admin/backups/form/(:segment)','Admin\BackupsController::form/$1',['filter'=>'access:backups.manage']);
+$routes->post('admin/backups/create','Admin\BackupsController::create',['filter'=>'access:backups.manage']);
+$routes->post('admin/backups/restore','Admin\BackupsController::restore',['filter'=>'access:backups.manage']);
+$routes->get('admin/backups/(:segment)/download','Admin\BackupsController::download/$1',['filter'=>'access:backups.manage']);
+$routes->post('admin/backups/(:segment)/action','Admin\BackupsController::action/$1',['filter'=>'access:backups.manage']);
+
+$routes->get('admin/reminders/(:num)/sent','Admin\ReminderController::sent/$1',['filter'=>'access:reminders.manage']);

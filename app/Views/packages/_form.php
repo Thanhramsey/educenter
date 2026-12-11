@@ -1,0 +1,10 @@
+<form method="post" action="<?= site_url('admin/packages' . (! empty($row['id']) ? '/' . $row['id'] : '')) ?>" <?= ! empty($modal) ? 'data-modal-form' : '' ?>>
+<?= csrf_field() ?><div class="alert alert-danger d-none" data-modal-error role="alert" tabindex="-1"></div>
+<?php if (! empty($row['id'])): ?><input type="hidden" name="version" value="<?= (int) $row['version'] ?>"><?php endif ?>
+<div class="row g-3 mb-3">
+<div class="col-12"><label for="package-name" class="form-label">Tên gói học *</label><input id="package-name" name="name" class="form-control" required maxlength="150" value="<?= esc(old('name', $row['name'] ?? ''), 'attr') ?>" placeholder="Ví dụ: Tiếng Anh · 24 buổi"></div>
+<?php foreach (['price' => ['Giá gói (VNĐ)', 0, 999999999999, 2400000], 'total_sessions' => ['Tổng số buổi', 1, 10000, 24], 'excused_allowance' => ['Số buổi nghỉ có phép miễn trừ', 0, 10000, 3], 'unexcused_allowance' => ['Số buổi nghỉ không phép miễn trừ', 0, 10000, 2], 'warning_from_session' => ['Cảnh báo từ buổi (0 = tắt)', 0, 10000, 0]] as $key => [$label, $min, $max, $default]): ?>
+<div class="col-md-6"><label for="pkg-<?= $key ?>" class="form-label"><?= $label ?> *</label><input id="pkg-<?= $key ?>" name="<?= $key ?>" type="number" step="1" min="<?= $min ?>" max="<?= $max ?>" required class="form-control" value="<?= esc(old($key, $row[$key] ?? $default), 'attr') ?>"></div><?php endforeach ?>
+</div><div class="alert alert-info">Nghỉ trong hạn mức không trừ buổi. Ngay lần vượt một hạn mức, lần vắng đó và mọi lần vắng sau đều trừ 1 buổi, kể cả loại nghỉ kia còn hạn mức. Hạn mức tính chung trên các ca của cùng gói, không đặt lại mỗi tháng. Đi học / đi muộn trừ 1 buổi.</div>
+<p class="text-secondary">Sửa mẫu chỉ áp dụng cho lần đăng ký mới. Giá và quy tắc của gói đã cấp được giữ nguyên.</p>
+<div class="modal-form-footer d-flex gap-2"><button type="submit" class="btn btn-primary">Lưu gói học</button><?php if ($modal): ?><button type="button" class="btn" data-bs-dismiss="modal">Đóng</button><?php else: ?><a class="btn" href="<?= site_url('admin/packages') ?>">Quay lại</a><?php endif ?></div></form>

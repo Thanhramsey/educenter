@@ -1,0 +1,1 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Không có quyền truy cập</title><body><main><h1>Không có quyền truy cập</h1><p>Tài khoản của bạn không được phép thực hiện thao tác này.</p><a href="<?= site_url('/') ?>">Về trang chủ</a></main></body></html>

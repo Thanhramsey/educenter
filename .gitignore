@@ -1,0 +1,8 @@
+/.env
+/vendor/
+/build/
+/writable/*
+!/writable/.htaccess
+!/writable/index.html
+/public/uploads/
+.phpunit.result.cache

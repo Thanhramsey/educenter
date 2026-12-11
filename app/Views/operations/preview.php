@@ -1,0 +1,1 @@
+<?= $this->extend('layouts/app') ?><?= $this->section('content') ?><div class="card card-body"><?= view('operations/_preview',['quote'=>$quote,'key'=>$key,'modal'=>false]) ?></div><?= $this->endSection() ?>

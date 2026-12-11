@@ -1,0 +1,573 @@
+# DỰ ÁN EDUCENTER – PHẦN MỀM QUẢN LÝ TRUNG TÂM DẠY HỌC
+
+## 1. Vai trò và định hướng
+
+Bạn là Senior Full-stack Developer, Business Analyst, Software Architect và UI/UX Designer.
+
+Hãy phân tích, thiết kế và phát triển phần mềm quản lý trung tâm dạy học quy mô nhỏ tại Việt Nam, ưu tiên thị trường Gia Lai.
+
+Khách hàng mục tiêu:
+
+- Giáo viên tổ chức lớp dạy thêm.
+- Trung tâm tiếng Anh quy mô nhỏ.
+- Trung tâm dạy guitar, piano, âm nhạc.
+- Lớp đào tạo kỹ năng.
+- Cơ sở đào tạo do một giáo viên trực tiếp làm chủ và quản lý.
+
+Đặc điểm khách hàng:
+
+- Không có bộ phận quản trị chuyên nghiệp.
+- Chủ trung tâm thường đồng thời là giáo viên.
+- Có thể có thêm một số giáo viên cộng tác.
+- Chủ yếu quản lý bằng Excel, sổ sách hoặc Zalo.
+- Cần phần mềm dễ sử dụng, ít thao tác, chi phí thấp.
+
+Không xây dựng hệ thống ERP giáo dục phức tạp. Ưu tiên tính đơn giản, hiệu quả, dễ triển khai và dễ thương mại hóa.
+
+Tên sản phẩm tạm thời: EduCenter.
+
+## 2. Công nghệ bắt buộc
+
+- Backend: CodeIgniter 4.
+- Database: MySQL hoặc MariaDB.
+- Frontend: CodeIgniter View + Tabler UI + Bootstrap 5.
+- Icons: Tabler Icons.
+- Bảng dữ liệu: DataTables.
+- Lịch học: FullCalendar.
+- Biểu đồ: Apache ECharts.
+- Select nâng cao: Tom Select.
+- Thông báo: SweetAlert2.
+- AJAX: Fetch API hoặc HTMX.
+- Xác thực: CodeIgniter Shield.
+- Excel: PhpSpreadsheet.
+- PDF: mPDF.
+- Ngôn ngữ: Tiếng Việt.
+- Tiền tệ: VNĐ.
+- Múi giờ: Asia/Ho_Chi_Minh.
+
+Ưu tiên thư viện miễn phí, phù hợp sử dụng thương mại.
+
+Không xây dựng frontend React hoặc Vue độc lập.
+
+Hệ thống phải chạy được trên shared hosting PHP/MySQL phổ thông.
+
+Mỗi trung tâm triển khai một website và database độc lập, sử dụng chung một bộ mã nguồn.
+
+## 3. Đối tượng sử dụng
+
+### Chủ trung tâm
+
+Có toàn quyền quản lý học sinh, lớp học, lịch học, điểm danh, học phí, báo cáo và cấu hình.
+
+### Giáo viên
+
+Là vai trò tùy chọn khi trung tâm có nhiều giáo viên.
+
+- Xem lớp được phân công.
+- Xem lịch dạy.
+- Điểm danh.
+- Cập nhật nội dung bài học.
+- Nhận xét học sinh.
+
+### Phụ huynh
+
+- Chỉ xem thông tin của con được liên kết.
+- Xem lịch học, điểm danh, tiến trình, học phí và thông báo.
+- Gửi yêu cầu xin nghỉ học.
+
+## 4. Các phân hệ chức năng
+
+### 4.1. Dashboard
+
+Hiển thị:
+
+- Tổng số học sinh đang học.
+- Số lớp đang hoạt động.
+- Số học sinh mới trong tháng.
+- Lịch dạy hôm nay.
+- Số buổi học hôm nay.
+- Tổng học phí phải thu.
+- Học phí đã thu.
+- Công nợ còn lại.
+- Danh sách học sinh chưa đóng học phí.
+- Biểu đồ doanh thu theo tháng.
+- Danh sách học sinh nghỉ nhiều buổi.
+- Các thao tác nhanh: thêm học sinh, điểm danh, thu học phí.
+
+Cho phép thực hiện các nghiệp vụ phổ biến ngay từ Dashboard.
+
+### 4.2. Cấu hình trung tâm
+
+- Tên trung tâm.
+- Logo.
+- Địa chỉ.
+- Số điện thoại.
+- Thông tin liên hệ.
+- Thông tin ngân hàng.
+- Màu sắc thương hiệu.
+- Cấu hình mẫu phiếu thu.
+- Cấu hình phương thức tính học phí.
+- Cấu hình ngày đến hạn đóng học phí.
+- Cấu hình tiêu chí đánh giá học sinh.
+- Bật/tắt các chức năng tùy chọn.
+
+Không hardcode thông tin trung tâm trong mã nguồn.
+
+### 4.3. Quản lý học sinh
+
+- Mã học sinh tự động.
+- Họ tên.
+- Ngày sinh.
+- Ảnh đại diện.
+- Trường, khối lớp nếu cần.
+- Số điện thoại phụ huynh.
+- Thông tin người giám hộ.
+- Ngày bắt đầu học.
+- Lớp đang tham gia.
+- Ghi chú.
+- Trạng thái đang học, bảo lưu, nghỉ học.
+- Lịch sử tham gia lớp học.
+- Lịch sử điểm danh.
+- Lịch sử học phí.
+- Lịch sử nhận xét.
+- Import và export Excel.
+- Tìm kiếm nhanh theo tên hoặc số điện thoại.
+
+Thiết kế trang hồ sơ học sinh theo dạng tab: thông tin chung, lớp học, điểm danh, học phí, tiến trình và nhận xét.
+
+Một học sinh có thể tham gia nhiều lớp học.
+
+### 4.4. Quản lý phụ huynh
+
+- Họ tên.
+- Số điện thoại.
+- Quan hệ với học sinh.
+- Tài khoản đăng nhập.
+- Liên kết với một hoặc nhiều học sinh.
+- Hỗ trợ một học sinh có nhiều người giám hộ.
+- Đặt lại mật khẩu.
+- Khóa hoặc mở tài khoản.
+
+Cho phép tạo tài khoản phụ huynh ngay khi thêm học sinh.
+
+Không cho phép phụ huynh truy cập thông tin của học sinh khác.
+
+### 4.5. Quản lý lớp học
+
+- Mã lớp.
+- Tên lớp.
+- Môn học hoặc nội dung đào tạo.
+- Giáo viên phụ trách.
+- Hình thức học cá nhân hoặc nhóm.
+- Ngày bắt đầu.
+- Ngày kết thúc nếu có.
+- Mức học phí mặc định.
+- Phương thức tính học phí.
+- Số buổi dự kiến nếu có.
+- Danh sách học sinh.
+- Thêm, chuyển hoặc rút học sinh khỏi lớp.
+- Thống kê số buổi đã học.
+- Trạng thái lớp đang học, tạm dừng, kết thúc.
+
+Không bắt buộc phải khai báo khóa học, giáo trình hay phòng học trước khi tạo lớp.
+
+Hỗ trợ cả lớp học theo khóa và lớp học liên tục không có ngày kết thúc cố định.
+
+### 4.6. Quản lý ca học và lịch học
+
+- Khai báo giờ bắt đầu, giờ kết thúc.
+- Thiết lập lịch cố định theo các ngày trong tuần.
+- Tự động sinh buổi học theo lịch định kỳ.
+- Tạo buổi học riêng lẻ.
+- Đổi lịch.
+- Hủy buổi học.
+- Tạo buổi học bù.
+- Quản lý ngày nghỉ.
+- Xem lịch theo ngày, tuần, tháng bằng FullCalendar.
+- Cảnh báo trùng lịch giáo viên.
+- Cảnh báo trùng lịch học sinh.
+- Hiển thị lịch học cho phụ huynh.
+
+Phân biệt lịch định kỳ với từng buổi học thực tế.
+
+Khi sửa lịch định kỳ, không thay đổi những buổi học trong quá khứ đã được điểm danh.
+
+### 4.7. Điểm danh
+
+Đây là chức năng cần ưu tiên trải nghiệm sử dụng trên điện thoại.
+
+- Chọn lớp và buổi học.
+- Hiển thị danh sách học sinh.
+- Điểm danh có mặt.
+- Vắng có phép.
+- Vắng không phép.
+- Đi muộn.
+- Ghi chú lý do nghỉ.
+- Nút đánh dấu tất cả có mặt.
+- Cho phép điều chỉnh điểm danh có lưu lịch sử.
+- Tổng hợp số buổi đã học.
+- Tổng hợp số buổi nghỉ.
+- Tính tỷ lệ chuyên cần.
+- Quản lý yêu cầu xin nghỉ.
+- Theo dõi học bù.
+
+Không phát sinh điểm danh trùng cho cùng một học sinh trong cùng một buổi học.
+
+### 4.8. Học phí và công nợ
+
+Đây là phân hệ quan trọng nhất.
+
+Hỗ trợ các phương thức tính học phí:
+
+1. Theo tháng.
+2. Theo buổi học.
+3. Theo gói số buổi.
+4. Theo khóa học.
+
+Cho phép cấu hình mức học phí mặc định theo lớp và mức học phí riêng theo học sinh.
+
+Các chức năng:
+
+- Tự động hoặc thủ công tạo khoản phải thu.
+- Quản lý kỳ học phí.
+- Thu toàn bộ hoặc một phần học phí.
+- Thu nhiều kỳ trong một lần.
+- Thu trước học phí.
+- Giảm học phí.
+- Quản lý tiền ứng trước.
+- Quản lý công nợ.
+- Theo dõi học phí quá hạn.
+- Quản lý số buổi còn lại của gói học.
+- Điều chỉnh học phí.
+- Hoàn tiền.
+- Xử lý khi học sinh bảo lưu hoặc nghỉ học.
+- In phiếu thu.
+- Tải phiếu thu PDF.
+- Thanh toán tiền mặt hoặc chuyển khoản.
+- Hiển thị QR chuyển khoản theo tài khoản ngân hàng trung tâm.
+- Sao chép nội dung nhắc học phí để gửi Zalo.
+
+Cần thiết kế quy tắc cấu hình đối với buổi học sinh nghỉ: có tính phí hay không, có được học bù hay không.
+
+Buổi học do trung tâm hủy không tự động tính phí.
+
+Buổi học bù không được tính phí hai lần nếu đã được thanh toán trong buổi học gốc.
+
+Tách riêng khoản phải thu, giao dịch thanh toán và phân bổ thanh toán.
+
+Sử dụng database transaction khi xử lý tài chính.
+
+Không xóa vật lý giao dịch đã ghi nhận. Hủy hoặc điều chỉnh giao dịch phải có nhật ký.
+
+Không sử dụng số thực FLOAT để tính tiền.
+
+QR chuyển khoản không đồng nghĩa với xác nhận thanh toán tự động. Phiên bản đầu tiên cho phép chủ trung tâm xác nhận giao dịch chuyển khoản thủ công.
+
+### 4.9. Tiến trình học tập
+
+- Nội dung đã học trong từng buổi.
+- Nội dung buổi học tiếp theo.
+- Bài tập về nhà.
+- Nhận xét chung của lớp.
+- Nhận xét riêng từng học sinh.
+- Điểm kiểm tra nếu cần.
+- Đánh giá theo tiêu chí.
+- Đính kèm hình ảnh hoặc tài liệu.
+- Theo dõi tiến độ khóa học.
+- Báo cáo nhận xét theo tháng.
+
+Cho phép cấu hình tiêu chí đánh giá theo từng loại hình đào tạo.
+
+Ví dụ:
+
+Trung tâm tiếng Anh: nghe, nói, đọc, viết, từ vựng.
+
+Trung tâm âm nhạc: kỹ thuật, nhịp điệu, khả năng thực hành, mức độ luyện tập.
+
+Lớp dạy thêm: kiến thức, bài tập, điểm kiểm tra, thái độ học tập.
+
+Không bắt buộc giáo viên phải nhập điểm số cho mọi buổi học.
+
+Cho phép lưu mẫu nhận xét để giáo viên sử dụng nhanh.
+
+### 4.10. Cổng thông tin phụ huynh
+
+Thiết kế giao diện Mobile First, đơn giản như ứng dụng điện thoại.
+
+Chức năng:
+
+- Đăng nhập.
+- Chọn học sinh nếu có nhiều con.
+- Xem lịch học tiếp theo.
+- Xem lịch sử điểm danh.
+- Xem số buổi đã học.
+- Xem số buổi còn lại nếu học theo gói.
+- Xem nội dung bài học.
+- Xem bài tập về nhà.
+- Xem nhận xét giáo viên.
+- Xem kết quả học tập.
+- Xem học phí phải đóng.
+- Xem công nợ.
+- Xem lịch sử thanh toán.
+- Xem QR chuyển khoản.
+- Gửi yêu cầu xin nghỉ.
+- Xem thông báo trung tâm.
+- Liên hệ giáo viên.
+
+Sử dụng thanh điều hướng dưới cùng trên điện thoại.
+
+Có thể phát triển PWA ở giai đoạn sau để phụ huynh thêm biểu tượng website vào màn hình chính.
+
+### 4.11. Thông báo
+
+- Thông báo chung.
+- Thông báo theo lớp.
+- Thông báo riêng từng học sinh.
+- Thông báo nghỉ học.
+- Thông báo đổi lịch.
+- Thông báo học bù.
+- Thông báo học phí đến hạn.
+- Thông báo nhận xét học tập.
+- Theo dõi trạng thái đã đọc.
+- Mẫu nội dung thông báo.
+- Sao chép nội dung gửi qua Zalo.
+
+Phiên bản đầu tiên không bắt buộc tích hợp API Zalo OA hoặc SMS trả phí.
+
+### 4.12. Báo cáo thống kê
+
+- Danh sách học sinh.
+- Danh sách học sinh theo lớp.
+- Học sinh mới.
+- Học sinh nghỉ học.
+- Báo cáo điểm danh.
+- Báo cáo chuyên cần.
+- Báo cáo học phí theo tháng.
+- Báo cáo công nợ.
+- Báo cáo tiền đã thu.
+- Báo cáo số buổi giảng dạy.
+- Báo cáo tiến trình học tập.
+- Xuất Excel hoặc PDF.
+
+Cho phép lọc theo thời gian, học sinh, lớp học.
+
+### 4.13. Quản trị hệ thống
+
+- Quản lý tài khoản.
+- Quản lý vai trò.
+- Phân quyền chức năng.
+- Đổi mật khẩu.
+- Nhật ký thao tác quan trọng.
+- Sao lưu dữ liệu.
+- Import dữ liệu ban đầu.
+- Quản lý cấu hình.
+
+### 4.14. Thu chi đơn giản – chức năng tùy chọn
+
+- Ghi nhận khoản thu khác.
+- Ghi nhận khoản chi.
+- Danh mục thu chi.
+- Thống kê tổng thu, tổng chi.
+- Chênh lệch thu chi theo tháng.
+
+Không phát triển hệ thống kế toán chuyên nghiệp.
+
+Không ghi nhận trùng khoản thu học phí.
+
+## 5. Chức năng không triển khai trong phiên bản đầu tiên
+
+- CRM tuyển sinh phức tạp.
+- Quản lý phòng học.
+- Quản lý nhiều chi nhánh.
+- Quản lý kho.
+- Quản lý tài sản.
+- Tính lương nhân viên.
+- Hệ thống kế toán chuyên nghiệp.
+- Quản lý chứng chỉ.
+- Thi trực tuyến.
+- Tích hợp thanh toán tự động qua ngân hàng.
+- Tích hợp Zalo OA trả phí.
+- Ứng dụng Android/iOS độc lập.
+
+Không tự ý mở rộng phạm vi nếu chưa được yêu cầu.
+
+## 6. Yêu cầu giao diện
+
+Sử dụng Tabler UI làm thư viện giao diện chính.
+
+- Giao diện hiện đại, sáng, tối giản.
+- Sidebar ngắn gọn, phân nhóm chức năng.
+- Header hiển thị thông báo và tài khoản.
+- Tabler Icons đồng nhất.
+- Bảng dữ liệu có tìm kiếm, phân trang và lọc.
+- Form nhập liệu đơn giản.
+- Hỗ trợ responsive.
+- Tối ưu thao tác trên điện thoại.
+- Hiển thị trạng thái loading, empty state và thông báo lỗi.
+- Sử dụng màu sắc nhất quán.
+- Hạn chế gradient, animation và trang trí không cần thiết.
+- Có layout và component dùng chung.
+
+Menu chính:
+
+1. Tổng quan.
+2. Học sinh.
+3. Lớp học.
+4. Lịch học.
+5. Điểm danh.
+6. Tiến trình học tập.
+7. Học phí.
+8. Công nợ.
+9. Báo cáo.
+10. Thông báo.
+11. Tài khoản.
+12. Cài đặt.
+
+Ưu tiên quy trình sử dụng ngắn:
+
+- Thêm học sinh nhanh.
+- Điểm danh ngay từ Dashboard.
+- Thu học phí ngay từ hồ sơ học sinh.
+- Sao chép nội dung nhắc nợ để gửi Zalo.
+- Nhập nhận xét ngay sau khi điểm danh.
+
+## 7. Kiến trúc và cơ sở dữ liệu
+
+Tuân thủ MVC CodeIgniter 4.
+
+Phân tách Controllers, Models, Services, Entities, Views, Filters, Migrations, Seeders và Tests.
+
+Yêu cầu:
+
+- Thiết kế ERD trước khi lập trình.
+- Sử dụng migration.
+- Có khóa ngoại, unique constraint và index phù hợp.
+- Sử dụng utf8mb4.
+- Lưu thông tin thời gian và người thực hiện nghiệp vụ.
+- Kiểm tra tính nhất quán dữ liệu.
+- Không hardcode cấu hình.
+- Có seed dữ liệu giả lập.
+- Hỗ trợ cập nhật phiên bản database.
+- Tách biệt dữ liệu tài chính và dữ liệu đào tạo.
+
+## 8. Bảo mật
+
+- Sử dụng CodeIgniter Shield.
+- CSRF Protection.
+- Server-side Validation.
+- Chống SQL Injection và XSS.
+- Hash mật khẩu an toàn.
+- Kiểm tra quyền trên mọi request.
+- Kiểm tra quyền truy cập từng học sinh.
+- Bảo vệ file upload.
+- Rate limit đăng nhập.
+- Không công khai thư mục app, writable và .env.
+- Không lưu bí mật trong mã nguồn.
+- Có nhật ký thay đổi dữ liệu quan trọng.
+- Bảo vệ dữ liệu cá nhân của học sinh và phụ huynh.
+- Không sử dụng thông tin cá nhân thật trong dữ liệu demo.
+
+## 9. Lộ trình phát triển
+
+### Giai đoạn 0: Phân tích và thiết kế
+
+- Đặc tả yêu cầu.
+- Sơ đồ nghiệp vụ.
+- ERD.
+- Thiết kế database.
+- Danh sách màn hình.
+- Ma trận phân quyền.
+- Quy tắc tính học phí.
+- Kế hoạch kiểm thử.
+
+### Giai đoạn 1: Nền tảng
+
+- Khởi tạo CodeIgniter 4.
+- Tích hợp Tabler UI.
+- Layout dùng chung.
+- Đăng nhập.
+- Phân quyền.
+- Cấu hình trung tâm.
+- Dashboard.
+
+### Giai đoạn 2: Đào tạo
+
+- Học sinh.
+- Phụ huynh.
+- Lớp học.
+- Lịch học.
+- Điểm danh.
+- Học bù.
+
+### Giai đoạn 3: Học phí
+
+- Cấu hình cách tính học phí.
+- Khoản phải thu.
+- Thanh toán.
+- Công nợ.
+- Phiếu thu.
+- QR chuyển khoản.
+- Báo cáo học phí.
+
+### Giai đoạn 4: Phụ huynh và tiến trình
+
+- Nội dung bài học.
+- Nhận xét.
+- Đánh giá học sinh.
+- Cổng phụ huynh.
+- Thông báo.
+- Xin nghỉ học.
+
+### Giai đoạn 5: Hoàn thiện
+
+- Báo cáo thống kê.
+- Import/export Excel.
+- Kiểm thử nghiệp vụ.
+- Kiểm thử bảo mật.
+- Kiểm thử giao diện.
+- Tối ưu hiệu năng.
+- Hướng dẫn sử dụng.
+- Hướng dẫn triển khai shared hosting.
+
+## 10. Nguyên tắc làm việc của AI
+
+Tạo AGENTS.md tại thư mục gốc.
+
+Tạo thư mục docs gồm:
+
+- REQUIREMENTS.md
+- ARCHITECTURE.md
+- DATABASE.md
+- ERD.md
+- BUSINESS_RULES.md
+- UI_GUIDELINES.md
+- PERMISSIONS.md
+- ROADMAP.md
+- TEST_PLAN.md
+- DEPLOYMENT.md
+- PROGRESS.md
+- CHANGELOG.md
+
+Không lập trình toàn bộ dự án trong một lần.
+
+Không tự ý thay đổi công nghệ.
+
+Không phát triển tính năng ngoài phạm vi.
+
+Không tạo các nút bấm hoặc chức năng giả trong bản hoàn thiện.
+
+Sau mỗi giai đoạn phải chạy kiểm thử, sửa lỗi và cập nhật tài liệu tiến độ.
+
+Ưu tiên giải pháp đơn giản, dễ bảo trì, phù hợp với trung tâm nhỏ.
+
+## 11. Nhiệm vụ đầu tiên
+
+Thực hiện Giai đoạn 0.
+
+Phân tích chi tiết nghiệp vụ, thiết kế database, ERD, danh sách màn hình, phân quyền và kế hoạch triển khai.
+
+Đặc biệt làm rõ nghiệp vụ học phí theo tháng, theo buổi, theo gói học; công nợ; nghỉ học; học bù; bảo lưu và chuyển lớp.
+
+Đề xuất giải pháp đơn giản nhất có thể đáp ứng đầy đủ yêu cầu.
+
+Chưa triển khai code nghiệp vụ cho đến khi phương án thiết kế được phê duyệt.

@@ -1,0 +1,18 @@
+<?php
+namespace App\Database\Migrations;
+use CodeIgniter\Database\Migration;
+class CreateParentCommunication extends Migration
+{
+    public function up()
+    {
+        $this->db->query("CREATE TABLE student_feedback (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,student_id BIGINT UNSIGNED NOT NULL,class_id BIGINT UNSIGNED NOT NULL,session_id BIGINT UNSIGNED NULL,report_on DATE NOT NULL,title VARCHAR(200) NOT NULL,content TEXT NOT NULL,homework TEXT NULL,next_lesson TEXT NULL,score VARCHAR(10) NULL,internal_note TEXT NULL,state VARCHAR(24) NOT NULL DEFAULT 'draft',published_at DATETIME NULL,created_at DATETIME NOT NULL,updated_at DATETIME NOT NULL,created_by INT UNSIGNED NOT NULL,updated_by INT UNSIGNED NOT NULL,version INT NOT NULL DEFAULT 1,deleted_at DATETIME NULL,deleted_by INT UNSIGNED NULL,delete_reason TEXT NULL,FOREIGN KEY(student_id) REFERENCES students(id),FOREIGN KEY(class_id) REFERENCES classes(id),FOREIGN KEY(session_id) REFERENCES teaching_sessions(id),FOREIGN KEY(created_by) REFERENCES users(id),FOREIGN KEY(updated_by) REFERENCES users(id),FOREIGN KEY(deleted_by) REFERENCES users(id),INDEX(student_id,state,report_on),INDEX(class_id,report_on)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        $this->db->query("CREATE TABLE fee_reminders (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,student_id BIGINT UNSIGNED NOT NULL,subject VARCHAR(200) NOT NULL,content TEXT NOT NULL,due_on DATE NOT NULL,debt_snapshot BIGINT NOT NULL,state VARCHAR(24) NOT NULL DEFAULT 'draft',published_at DATETIME NULL,manual_sent_at DATETIME NULL,manual_sent_by INT UNSIGNED NULL,created_at DATETIME NOT NULL,updated_at DATETIME NOT NULL,created_by INT UNSIGNED NOT NULL,version INT NOT NULL DEFAULT 1,deleted_at DATETIME NULL,deleted_by INT UNSIGNED NULL,delete_reason TEXT NULL,request_key CHAR(32) NOT NULL UNIQUE,FOREIGN KEY(student_id) REFERENCES students(id),FOREIGN KEY(created_by) REFERENCES users(id),FOREIGN KEY(manual_sent_by) REFERENCES users(id),FOREIGN KEY(deleted_by) REFERENCES users(id),INDEX(student_id,created_at)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        $this->db->query("CREATE TABLE portal_reads (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,user_id INT UNSIGNED NOT NULL,kind VARCHAR(24) NOT NULL,record_id BIGINT UNSIGNED NOT NULL,read_at DATETIME NOT NULL,record_version INT NOT NULL DEFAULT 1,UNIQUE(user_id,kind,record_id,record_version),FOREIGN KEY(user_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        $this->db->query("CREATE TABLE reminder_recipients (reminder_id BIGINT UNSIGNED NOT NULL,user_id INT UNSIGNED NOT NULL,PRIMARY KEY(reminder_id,user_id),FOREIGN KEY(reminder_id) REFERENCES fee_reminders(id),FOREIGN KEY(user_id) REFERENCES users(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+        $this->db->query("CREATE TABLE leave_requests (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,student_id BIGINT UNSIGNED NOT NULL,class_id BIGINT UNSIGNED NOT NULL,day DATE NOT NULL,reason TEXT NOT NULL,state VARCHAR(24) NOT NULL DEFAULT 'pending',response TEXT NULL,requested_by INT UNSIGNED NOT NULL,created_at DATETIME NOT NULL,responded_by INT UNSIGNED NULL,responded_at DATETIME NULL,version INT NOT NULL DEFAULT 1,request_key CHAR(32) NOT NULL UNIQUE,FOREIGN KEY(student_id) REFERENCES students(id),FOREIGN KEY(class_id) REFERENCES classes(id),FOREIGN KEY(requested_by) REFERENCES users(id),FOREIGN KEY(responded_by) REFERENCES users(id),INDEX(student_id,day)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    }
+    public function down()
+    {
+        foreach(['leave_requests','reminder_recipients','portal_reads','fee_reminders','student_feedback'] as $table)$this->forge->dropTable($table,true);
+    }
+}
